@@ -66,7 +66,7 @@
 
         <div class="chapel-grid" id="chapelGrid"></div>
         <div id="noResults" class="no-results" style="display: none;"><p>Nenhuma capela encontrada para este filtro.</p></div>
-        <p class="pending-note">As Capelas da Bolívia aguardam confirmação de constituição, nomes, números e locais de reunião. Os marcadores do mapa ficam no centro de cada cidade; o link "Ver no Google Maps" leva ao endereço exato de reunião.</p>
+        <p class="pending-note">As Capelas permanecem na lista até que os locais atuais de reunião sejam confirmados. Os marcadores aparecerão no mapa quando as coordenadas confirmadas forem incluídas em cada cadastro. As Capelas da Bolívia aguardam confirmação de constituição, nomes, números e locais de reunião.</p>
     </div>
 </section>
 
@@ -107,7 +107,7 @@
             address: 'Rua Augusta 719, Sobreloja, Bairro Consolação, São Paulo/SP, CEP 01305-100',
             meetings: '1ª quarta-feira de abril e junho; 3ª quarta-feira de agosto e outubro',
             device: 'Efígie do Padroeiro, Grão Mestre Desembargador Murilo Pinto, ao centro do cruzamento.',
-            lat: -23.5505, lng: -46.6333
+            lat: null, lng: null  /* confirmar localização atual */
         },
         {
             number: 129, name: 'Mestre Felício de Paulo', banner: 'img/banners/ch129.jpg',
@@ -116,7 +116,7 @@
             address: 'Rua Buenos Aires 314, Centro, Rio de Janeiro/RJ, CEP 20061-001',
             meetings: '1º sábado de abril, junho, agosto e outubro',
             device: 'Pato-real em voo, ao centro do cruzamento.',
-            lat: -22.9068, lng: -43.1729
+            lat: null, lng: null  /* confirmar localização atual */
         },
         {
             number: 130, name: 'Venerável Mestre Padre João Ribeiro', banner: 'img/banners/ch130.jpg',
@@ -125,7 +125,7 @@
             address: 'Rua da Aurora 277, Boa Vista, Recife/PE, CEP 50050-000',
             meetings: '2º sábado de março, junho, setembro e dezembro',
             device: 'Efígie do Padroeiro, Venerável Mestre Padre João Ribeiro, ao centro do cruzamento.',
-            lat: -8.0476, lng: -34.8770
+            lat: null, lng: null  /* confirmar localização atual */
         },
         {
             number: 132, name: 'Spiritus Sanctus', banner: 'img/banners/ch132.jpg',
@@ -134,7 +134,7 @@
             address: 'Rua Duque de Caxias 139, Centro, Vitória/ES, CEP 29010-120',
             meetings: '3ª sexta-feira de março, maio, agosto e outubro',
             device: 'Pomba descendo, símbolo do Espírito Santo, ao centro do cruzamento.',
-            lat: -20.3155, lng: -40.3128
+            lat: null, lng: null  /* confirmar localização atual */
         }
     ];
 
@@ -183,7 +183,7 @@
     function renderMarkers() {
         Object.values(markers).forEach(m => map.removeLayer(m));
         Object.keys(markers).forEach(k => delete markers[k]);
-        visibleChapels().forEach(c => {
+        visibleChapels().filter(c => c.lat != null).forEach(c => {
             const icon = L.divIcon({
                 className: '',
                 html: `<div class="cm-pin"><img src="${c.banner}" alt=""></div>`,
@@ -202,7 +202,7 @@
             m.on('click', () => showDetail(c));
             markers[c.number] = m;
         });
-        const group = visibleChapels();
+        const group = visibleChapels().filter(c => c.lat != null);
         if (group.length) {
             map.fitBounds(L.latLngBounds(group.map(c => [c.lat, c.lng])), { padding: [50, 50], maxZoom: 6 });
         }
@@ -249,7 +249,7 @@
             card.addEventListener('click', () => {
                 const c = chapels.find(x => x.number === Number(card.dataset.number));
                 showDetail(c);
-                map.setView([c.lat, c.lng], 6);
+                if (c.lat != null) map.setView([c.lat, c.lng], 6);
             });
         });
     }
