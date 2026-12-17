@@ -12,3 +12,4 @@
 svg{vertical-align:middle} .menu-toggle svg{display:block} .nav a[aria-current="page"]{border-bottom:1px solid var(--wine)} @media(max-width:850px){.nav.open{max-height:calc(100vh - 125px);overflow:auto}}
 
 @media(max-width:850px){.topline,.brand small,.hero .eyebrow,.hero-province,.card-copy .eyebrow,.footer-top .eyebrow,.footer-bottom,.officers .eyebrow,.status,.eyebrow{font-size:12px}.nav a,.nav summary,.nav details>div a{min-height:44px;display:flex;align-items:center}.footer-top a,.footer-bottom a,.textlink{min-height:44px;display:inline-flex;align-items:center}}
+html,body{overflow-x:clip}
